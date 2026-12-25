@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude-Mem</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="header">
+        <div>
+          <h1 class="title">Claude-Mem</h1>
+          <p class="subtitle">Persistent AI Memory</p>
+        </div>
+        <span id="health-badge" class="badge badge-muted">Checking...</span>
+      </header>
+
+      <section class="card">
+        <h2 class="section-title">Quick Search &amp; Recall</h2>
+        <div class="row">
+          <input id="search-input" type="text" placeholder="Search project memories..." />
+          <button id="search-btn" type="button" class="btn btn-primary">Search</button>
+        </div>
+        <div id="search-status" class="status-text"></div>
+        <ul id="results-list" class="results-list"></ul>
+        <button id="insert-btn" type="button" class="btn btn-secondary hidden">
+          Insert Context into Active Chat
+        </button>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Opt-In Save Note</h2>
+        <input id="save-title" type="text" placeholder="Optional title" />
+        <textarea id="save-text" rows="3" placeholder="Save a decision or note (<private> & secrets redacted)..."></textarea>
+        <div class="row row-end">
+          <button id="save-note-btn" type="button" class="btn btn-primary">Save Memory</button>
+        </div>
+        <div id="save-status" class="status-text"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Settings</h2>
+        <label class="field">
+          <span>Project Scope (required)</span>
+          <input id="project-input" type="text" placeholder="e.g. my-app" />
+        </label>
+        <label class="field">
+          <span>Worker URL (pinned to local loopback)</span>
+          <input id="worker-url-input" type="text" value="http://127.0.0.1:37777" />
+        </label>
+        <label class="field">
+          <span>Result Limit (1-20)</span>
+          <input id="limit-input" type="number" min="1" max="20" value="5" />
+        </label>
+        <label class="field">
+          <span>Loopback Token (optional)</span>
+          <input id="token-input" type="password" placeholder="Optional X-Claude-Mem-Token" />
+        </label>
+        <div class="row row-end">
+          <button id="save-settings-btn" type="button" class="btn btn-secondary">Save Settings</button>
+        </div>
+        <div id="settings-status" class="status-text"></div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "claude-mem-browser-extension",
+  "version": "0.1.0",
+  "description": "Chrome/Edge/Arc Manifest V3 extension for Claude-Mem persistent memory recall and opt-in saving on ChatGPT, Claude, Gemini, and Perplexity.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/thedotmack/claude-mem",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajsai47/claude-mem-browser-extension.git"
+  },
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node esbuild.config.mjs",
+    "test": "bun test",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "@types/chrome": "^0.0.292",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3"
+  }
+}
