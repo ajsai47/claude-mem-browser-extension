@@ -22,5 +22,26 @@
         "other"
       ]
     }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "User-Agent",
+          "operation": "set",
+          "value": "claude-mem-browser-extension/0.1.0"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "http://127.0.0.1:37777/*",
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
   }
 ]
